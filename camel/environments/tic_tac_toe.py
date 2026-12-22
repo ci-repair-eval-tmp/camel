@@ -483,7 +483,11 @@ class TicTacToeEnv(MultiStepEnv):
         # Check all win combinations.
         for a, b, c in TicTacToeEnv.WIN_COMBINATIONS:
             if board[a] != " " and board[a] == board[b] == board[c]:
-                return board[a]
+                winner = board[a]
+                if winner == "X":
+                    return "X"
+                if winner == "O":
+                    return "O"
         # Check for draw.
         if all(cell != " " for cell in board):
             return "draw"
