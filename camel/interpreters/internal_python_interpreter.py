@@ -17,7 +17,7 @@ import importlib
 import os
 import subprocess
 import typing
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, cast
 
 from camel.interpreters.base import BaseInterpreter
 from camel.interpreters.interpreter_error import InterpreterError
@@ -401,10 +401,19 @@ class InternalPythonInterpreter(BaseInterpreter):
 
         # Todo deal with args
         args = [self._execute_ast(arg) for arg in call.args]
-        kwargs = {
-            keyword.arg: self._execute_ast(keyword.value)
-            for keyword in call.keywords
-        }
+        kwargs: Dict[str, Any] = {}
+        for keyword in call.keywords:
+            if keyword.arg is None:
+                # `keyword.arg` is None for `**kwargs` unpacking.
+                extra_kwargs = self._execute_ast(keyword.value)
+                if not isinstance(extra_kwargs, dict):
+                    raise InterpreterError(
+                        "Argument after ** must be a mapping, got "
+                        f"{type(extra_kwargs).__name__}."
+                    )
+                kwargs.update(cast(Dict[str, Any], extra_kwargs))
+            else:
+                kwargs[keyword.arg] = self._execute_ast(keyword.value)
         return callable_func(*args, **kwargs)
 
     def _execute_subscript(self, subscript: ast.Subscript):

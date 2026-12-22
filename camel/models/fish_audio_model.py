@@ -40,11 +40,17 @@ class FishAudioModel(BaseAudioModel):
         from fish_audio_sdk import Session
 
         super().__init__(api_key, url)
-        self._api_key = api_key or os.environ.get("FISHAUDIO_API_KEY")
+        api_key = api_key or os.environ.get("FISHAUDIO_API_KEY")
+        if not api_key:
+            raise ValueError(
+                "FISHAUDIO_API_KEY is not set. Please provide an API key "
+                "or set the FISHAUDIO_API_KEY environment variable."
+            )
+        self._api_key = api_key
         self._url = url or os.environ.get(
             "FISHAUDIO_API_BASE_URL", "https://api.fish.audio"
         )
-        self.session = Session(apikey=self._api_key, base_url=self._url)
+        self.session = Session(apikey=api_key, base_url=self._url)
 
     def text_to_speech(
         self,
