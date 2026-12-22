@@ -36,6 +36,12 @@ class DataCommonsToolkit(BaseToolkit):
 
     All the data are grabbed from the knowledge graph of Data Commons.
     Refer to https://datacommons.org/browser/ for more details.
+
+    Note:
+        The underlying `datacommons` package has been yanked from PyPI and is
+        no longer installed by the package extras, so it has to be installed
+        manually (e.g. `pip install datacommons==1.4.3`) before using this
+        toolkit.
     """
 
     def __init__(self, timeout: Optional[float] = None):
