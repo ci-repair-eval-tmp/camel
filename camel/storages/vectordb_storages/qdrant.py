@@ -251,7 +251,9 @@ class QdrantStorage(BaseVectorStorage):
             else None,
             "vector_count": collection_info.points_count,
             "status": collection_info.status,
-            "vectors_count": collection_info.vectors_count,
+            # `vectors_count` was removed from `CollectionInfo` in newer
+            # qdrant-client releases, so read it defensively.
+            "vectors_count": getattr(collection_info, "vectors_count", None),
             "config": collection_info.config,
         }
 
@@ -309,7 +311,7 @@ class QdrantStorage(BaseVectorStorage):
         op_info = self._client.set_payload(
             collection_name=self.collection_name,
             payload=payload,
-            points=PointIdsList(points=points),
+            points=PointIdsList(points=cast(Any, points)),
             **kwargs,
         )
         if op_info.status != UpdateStatus.COMPLETED:
@@ -375,9 +377,7 @@ class QdrantStorage(BaseVectorStorage):
         if ids:
             op_info = self._client.delete(
                 collection_name=self.collection_name,
-                points_selector=PointIdsList(
-                    points=cast(List[Union[int, str]], ids)
-                ),
+                points_selector=PointIdsList(points=cast(Any, ids)),
                 **kwargs,
             )
             if op_info.status != UpdateStatus.COMPLETED:
