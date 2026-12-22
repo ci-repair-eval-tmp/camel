@@ -41,8 +41,11 @@ runs:
     - name: Install the project dependencies
       if: steps.cache-restore.outputs.cache-hit != 'true' || steps.validate-venv.outputs.cache-valid == 'false'
       run: |
-        source .venv/bin/activate
-        uv pip install -e ".[all, dev, docs]"
+        # Install exactly what was resolved in uv.lock.  Re-resolving the
+        # extras against the live index makes CI depend on mutable upstream
+        # state (for example, yanked releases) and can make the step fail
+        # even though the committed lockfile is usable.
+        uv sync --locked --all-extras
       shell: bash
     - uses: actions/cache/save@v3
       name: Save caches based on uv.lock
