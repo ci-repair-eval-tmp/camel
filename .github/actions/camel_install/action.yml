@@ -41,8 +41,10 @@ runs:
     - name: Install the project dependencies
       if: steps.cache-restore.outputs.cache-hit != 'true' || steps.validate-venv.outputs.cache-valid == 'false'
       run: |
-        source .venv/bin/activate
-        uv pip install -e ".[all, dev, docs]"
+        # Install from the committed lockfile to keep CI reproducible and
+        # avoid re-resolving against live PyPI metadata, where a dependency
+        # may have been yanked since the lockfile was generated.
+        uv sync --frozen --all-extras
       shell: bash
     - uses: actions/cache/save@v3
       name: Save caches based on uv.lock
