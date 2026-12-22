@@ -679,7 +679,6 @@ all = [
     { name = "cohere" },
     { name = "crawl4ai" },
     { name = "dappier" },
-    { name = "datacommons" },
     { name = "datacommons-pandas" },
     { name = "datasets" },
     { name = "daytona-sdk" },
@@ -800,7 +799,6 @@ communication-tools = [
 ]
 data-tools = [
     { name = "aiosqlite" },
-    { name = "datacommons" },
     { name = "datacommons-pandas" },
     { name = "math-verify" },
     { name = "networkx", version = "3.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1059,8 +1057,6 @@ requires-dist = [
     { name = "crawl4ai", marker = "extra == 'rag'", specifier = ">=0.3.745" },
     { name = "dappier", marker = "extra == 'all'", specifier = ">=0.3.3,<0.4" },
     { name = "dappier", marker = "extra == 'web-tools'", specifier = ">=0.3.3,<0.4" },
-    { name = "datacommons", marker = "extra == 'all'", specifier = ">=1.4.3,<2" },
-    { name = "datacommons", marker = "extra == 'data-tools'", specifier = ">=1.4.3,<2" },
     { name = "datacommons-pandas", marker = "extra == 'all'", specifier = ">=0.0.3,<0.0.4" },
     { name = "datacommons-pandas", marker = "extra == 'data-tools'", specifier = ">=0.0.3,<0.0.4" },
     { name = "datasets", marker = "extra == 'all'", specifier = ">=3,<4" },
@@ -1849,18 +1845,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/64/a4/f71d9cf3a5ac257c993b5ca3f93df5f7fb395c725e7f1e6479d2514173c3/dataclasses_json-0.6.7.tar.gz", hash = "sha256:b6b3e528266ea45b9535223bc53ca645f5208833c29229e847b3f26a1cc55fc0", size = 32227, upload-time = "2024-06-09T16:20:19.103Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c3/be/d0d44e092656fe7a06b55e6103cbce807cdbdee17884a5367c68c9860853/dataclasses_json-0.6.7-py3-none-any.whl", hash = "sha256:0dbf33f26c8d5305befd61b39d2b3414e8a407bedc2834dea9b8d642666fb40a", size = 28686, upload-time = "2024-06-09T16:20:16.715Z" },
-]
-
-[[package]]
-name = "datacommons"
-version = "1.4.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/25/6d/4fc9b08a784a542c3a7b5ecbc7f856ba2fdbe86ea236ffefc11dd976ecda/datacommons-1.4.3.tar.gz", hash = "sha256:4940a6ccdca7e571d5d4e094acab222adb967d83ca93877354b8396924e79d26", size = 17296, upload-time = "2020-11-10T23:28:55.436Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b9/34/15b15dbe8bafcfcefc61543088ba95a1ed617f3e635a840851dd7c51cddc/datacommons-1.4.3-py3-none-any.whl", hash = "sha256:fd75f626b45f717164f32bf0cf0a76775012917d46c2a75cbe94c9d7f8d14926", size = 46537, upload-time = "2020-11-10T23:28:53.128Z" },
 ]
 
 [[package]]

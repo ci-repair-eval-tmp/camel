@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Union
 
 from camel.toolkits import FunctionTool
 from camel.toolkits.base import BaseToolkit
-from camel.utils import MCPServer
+from camel.utils import MCPServer, dependencies_required
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +36,14 @@ class DataCommonsToolkit(BaseToolkit):
 
     All the data are grabbed from the knowledge graph of Data Commons.
     Refer to https://datacommons.org/browser/ for more details.
+
+    Note:
+        The legacy :obj:`datacommons` package used by most of these methods
+        has been deprecated and all of its releases have been yanked from
+        PyPI in favor of
+        `datacommons-client <https://pypi.org/project/datacommons-client/>`_.
+        It is therefore no longer installed together with this toolkit and
+        must be installed manually to use the affected methods.
     """
 
     def __init__(self, timeout: Optional[float] = None):
@@ -48,6 +56,7 @@ class DataCommonsToolkit(BaseToolkit):
         """
         super().__init__(timeout=timeout)
 
+    @dependencies_required("datacommons")
     def query_data_commons(
         self,
         query_string: str,
@@ -89,6 +98,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_triples(
         self, dcids: Union[str, List[str]], limit: int = 500
     ) -> Optional[Dict[str, List[tuple]]]:
@@ -129,6 +139,7 @@ class DataCommonsToolkit(BaseToolkit):
             logger.error(f"An error occurred: {e!s}")
             return None
 
+    @dependencies_required("datacommons_pandas")
     def get_stat_time_series(
         self,
         place: str,
@@ -178,6 +189,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_property_labels(
         self, dcids: Union[str, List[str]], out: bool = True
     ) -> Optional[Dict[str, List[str]]]:
@@ -206,6 +218,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_property_values(
         self,
         dcids: Union[str, List[str]],
@@ -250,6 +263,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_places_in(
         self, dcids: list, place_type: str
     ) -> Optional[Dict[str, Any]]:
@@ -279,6 +293,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_stat_value(
         self,
         place: str,
@@ -336,6 +351,7 @@ class DataCommonsToolkit(BaseToolkit):
             )
             return None
 
+    @dependencies_required("datacommons")
     def get_stat_all(self, places: str, stat_vars: str) -> Optional[dict]:
         r"""Retrieves the value of a statistical variable for a given place
         and date.

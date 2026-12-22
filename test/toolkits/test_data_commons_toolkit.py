@@ -13,7 +13,17 @@
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 from unittest.mock import patch
 
+import pytest
+
 from camel.toolkits.data_commons_toolkit import DataCommonsToolkit
+
+pytest.importorskip(
+    "datacommons",
+    reason=(
+        "The deprecated `datacommons` package has been yanked from PyPI and "
+        "is no longer installed by default."
+    ),
+)
 
 
 def test_query_data_commons():
