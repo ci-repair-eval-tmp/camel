@@ -108,42 +108,42 @@ class InternalPythonInterpreter(BaseInterpreter):
     def _add_safe_builtins(self):
         r"""Add safe built-in functions to the action space."""
         safe_builtins = {
-            'print': print,
-            'len': len,
-            'str': str,
-            'int': int,
-            'float': float,
-            'bool': bool,
-            'list': list,
-            'dict': dict,
-            'tuple': tuple,
-            'set': set,
-            'abs': abs,
-            'min': min,
-            'max': max,
-            'sum': sum,
-            'sorted': sorted,
-            'reversed': reversed,
-            'enumerate': enumerate,
-            'zip': zip,
-            'range': range,
-            'round': round,
-            'type': type,
-            'isinstance': isinstance,
-            'hasattr': hasattr,
-            'getattr': getattr,
-            'setattr': setattr,
-            'dir': dir,
-            'help': help,
-            'map': map,
-            'filter': filter,
-            'any': any,
-            'all': all,
-            'ord': ord,
-            'chr': chr,
-            'bin': bin,
-            'oct': oct,
-            'hex': hex,
+            "print": print,
+            "len": len,
+            "str": str,
+            "int": int,
+            "float": float,
+            "bool": bool,
+            "list": list,
+            "dict": dict,
+            "tuple": tuple,
+            "set": set,
+            "abs": abs,
+            "min": min,
+            "max": max,
+            "sum": sum,
+            "sorted": sorted,
+            "reversed": reversed,
+            "enumerate": enumerate,
+            "zip": zip,
+            "range": range,
+            "round": round,
+            "type": type,
+            "isinstance": isinstance,
+            "hasattr": hasattr,
+            "getattr": getattr,
+            "setattr": setattr,
+            "dir": dir,
+            "help": help,
+            "map": map,
+            "filter": filter,
+            "any": any,
+            "all": all,
+            "ord": ord,
+            "chr": chr,
+            "bin": bin,
+            "oct": oct,
+            "hex": hex,
         }
         self.action_space.update(safe_builtins)
         self.state.update(safe_builtins)
@@ -401,10 +401,18 @@ class InternalPythonInterpreter(BaseInterpreter):
 
         # Todo deal with args
         args = [self._execute_ast(arg) for arg in call.args]
-        kwargs = {
-            keyword.arg: self._execute_ast(keyword.value)
-            for keyword in call.keywords
-        }
+        kwargs: dict[str, Any] = {}
+        for keyword in call.keywords:
+            if keyword.arg is None:
+                expanded_kwargs = self._execute_ast(keyword.value)
+                if not isinstance(expanded_kwargs, dict):
+                    raise TypeError("argument after ** must be a mapping")
+                for key, value in expanded_kwargs.items():
+                    if not isinstance(key, str):
+                        raise TypeError("keywords must be strings")
+                    kwargs[key] = value
+            else:
+                kwargs[keyword.arg] = self._execute_ast(keyword.value)
         return callable_func(*args, **kwargs)
 
     def _execute_subscript(self, subscript: ast.Subscript):

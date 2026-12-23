@@ -100,6 +100,13 @@ class VisionLanguageEmbedding(BaseEmbedding[Union[str, Image.Image]]):
         tokenizer_kwargs: Optional[dict] = kwargs.get('tokenizer_kwargs', {})
         model_kwargs: Optional[dict] = kwargs.get('model_kwargs', {})
 
+        if image_processor_kwargs is None:
+            image_processor_kwargs = {}
+        if tokenizer_kwargs is None:
+            tokenizer_kwargs = {}
+        if model_kwargs is None:
+            model_kwargs = {}
+
         result_list = []
         for obj in objs:
             if (

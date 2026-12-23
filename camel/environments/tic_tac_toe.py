@@ -53,9 +53,7 @@ class Opponent:
     pruning, and a random strategy.
     """
 
-    def __init__(
-        self, play_style: Literal["optimal", "random"] = "optimal"
-    ) -> None:
+    def __init__(self, play_style: Literal["optimal", "random"] = "optimal") -> None:
         r"""Initialize the opponent with a specific play style.
 
         Args:
@@ -483,7 +481,10 @@ class TicTacToeEnv(MultiStepEnv):
         # Check all win combinations.
         for a, b, c in TicTacToeEnv.WIN_COMBINATIONS:
             if board[a] != " " and board[a] == board[b] == board[c]:
-                return board[a]
+                if board[a] == "X":
+                    return "X"
+                if board[a] == "O":
+                    return "O"
         # Check for draw.
         if all(cell != " " for cell in board):
             return "draw"

@@ -161,9 +161,9 @@ class HybridRetriever(BaseRetriever):
         vector_retriever_similarity_threshold: float = 0.5,
         bm25_retriever_top_k: int = 50,
         return_detailed_info: bool = False,
-    ) -> Union[
-        dict[str, Sequence[Collection[str]]],
-        dict[str, Sequence[Union[str, float]]],
+    ) -> dict[
+        str,
+        Union[str, Sequence[Collection[str]], Sequence[Union[str, float]]],
     ]:
         r"""Executes a hybrid retrieval query using both vector and BM25
         retrievers.
@@ -181,9 +181,13 @@ class HybridRetriever(BaseRetriever):
             return_detailed_info (bool): Return detailed info if True.
 
         Returns:
-            Union[
-                dict[str, Sequence[Collection[str]]],
-                dict[str, Sequence[Union[str, float]]]
+            dict[
+                str,
+                Union[
+                    str,
+                    Sequence[Collection[str]],
+                    Sequence[Union[str, float]],
+                ],
             ]: By default, returns only the text information. If
                 `return_detailed_info` is `True`, return detailed information
                 including rrf scores.
@@ -226,7 +230,9 @@ class HybridRetriever(BaseRetriever):
             rank_smoothing_factor,
         )
 
-        retrieved_info = {
+        retrieved_info: dict[
+            str, Union[str, Sequence[Collection[str]], Sequence[Union[str, float]]]
+        ] = {
             "Original Query": query,
             "Retrieved Context": (
                 all_retrieved_info

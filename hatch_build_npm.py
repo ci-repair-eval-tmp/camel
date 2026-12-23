@@ -51,9 +51,7 @@ class NpmBuildHook(BuildHookInterface):
 
     def _get_ts_directory(self, base_dir: Path) -> Path:
         """Get the TypeScript directory path."""
-        return (
-            base_dir / "camel" / "toolkits" / "hybrid_browser_toolkit" / "ts"
-        )
+        return base_dir / "camel" / "toolkits" / "hybrid_browser_toolkit" / "ts"
 
     def _parse_version(self, version_str: str) -> Tuple[int, int, int]:
         """Parse version string into major, minor, patch numbers."""
@@ -169,14 +167,10 @@ class NpmBuildHook(BuildHookInterface):
         """Run the npm build process."""
         try:
             print("Installing npm dependencies...")
-            subprocess.run(
-                ["npm", "install"], cwd=ts_dir, check=True, text=True
-            )
+            subprocess.run(["npm", "install"], cwd=ts_dir, check=True, text=True)
 
             print("Building TypeScript...")
-            subprocess.run(
-                ["npm", "run", "build"], cwd=ts_dir, check=True, text=True
-            )
+            subprocess.run(["npm", "run", "build"], cwd=ts_dir, check=True, text=True)
 
             print("Installing Playwright browsers...")
             try:
@@ -189,9 +183,7 @@ class NpmBuildHook(BuildHookInterface):
                 print("Playwright browsers installed successfully")
             except subprocess.CalledProcessError as e:
                 print(f"Warning: Playwright browser installation failed: {e}")
-                print(
-                    "Users will need to run 'npx playwright install' manually"
-                )
+                print("Users will need to run 'npx playwright install' manually")
                 print("  npx playwright install")
 
             index_js = dist_dir / "index.js"
@@ -199,18 +191,13 @@ class NpmBuildHook(BuildHookInterface):
                 print("TypeScript build completed successfully")
                 return True
             else:
-                print(
-                    "Warning: TypeScript build may have failed (index.js "
-                    "not found)"
-                )
+                print("Warning: TypeScript build may have failed (index.js " "not found)")
                 return False
-
         except subprocess.CalledProcessError as e:
             print(f"Warning: TypeScript build failed with error: {e}")
             print("Installing without TypeScript support")
             print("This may affect hybrid_browser_toolkit functionality")
             return False
-
         except Exception as e:
             print(f"Warning: Unexpected error during TypeScript build: {e}")
             print("Installing without TypeScript support")
@@ -219,9 +206,7 @@ class NpmBuildHook(BuildHookInterface):
     def _print_manual_instructions(self, ts_dir: Path):
         """Print manual installation instructions."""
         print("Installing without TypeScript support")
-        print(
-            "To use hybrid_browser_toolkit, please install Node.js and " "run:"
-        )
+        print("To use hybrid_browser_toolkit, please install Node.js and " "run:")
         print(f"  cd {ts_dir}")
         print("  npm install && npm run build")
         print("  npx playwright install")
@@ -239,15 +224,10 @@ class NpmBuildHook(BuildHookInterface):
 
         dist_dir = ts_dir / "dist"
         if dist_dir.exists() and any(dist_dir.iterdir()):
-            print(
-                "TypeScript already built (dist directory exists), "
-                "skipping build"
-            )
+            print("TypeScript already built (dist directory exists), " "skipping build")
             return
 
-        node_version, npm_version, versions_ok = self._check_node_npm_versions(
-            ts_dir
-        )
+        node_version, npm_version, versions_ok = self._check_node_npm_versions(ts_dir)
 
         if node_version is None or npm_version is None:
             print("Warning: npm or node not found in PATH")
