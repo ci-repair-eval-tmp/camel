@@ -402,7 +402,7 @@ class InternalPythonInterpreter(BaseInterpreter):
         # Todo deal with args
         args = [self._execute_ast(arg) for arg in call.args]
         kwargs = {
-            keyword.arg: self._execute_ast(keyword.value)
+            typing.cast(str, keyword.arg): self._execute_ast(keyword.value)
             for keyword in call.keywords
         }
         return callable_func(*args, **kwargs)

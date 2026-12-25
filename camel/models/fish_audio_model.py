@@ -13,7 +13,7 @@
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 
 import os
-from typing import Any, Optional
+from typing import Any, Optional, cast
 
 from camel.models.base_audio_model import BaseAudioModel
 
@@ -44,7 +44,9 @@ class FishAudioModel(BaseAudioModel):
         self._url = url or os.environ.get(
             "FISHAUDIO_API_BASE_URL", "https://api.fish.audio"
         )
-        self.session = Session(apikey=self._api_key, base_url=self._url)
+        self.session = Session(
+            apikey=cast(str, self._api_key), base_url=self._url
+        )
 
     def text_to_speech(
         self,
