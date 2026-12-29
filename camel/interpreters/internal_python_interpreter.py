@@ -401,10 +401,14 @@ class InternalPythonInterpreter(BaseInterpreter):
 
         # Todo deal with args
         args = [self._execute_ast(arg) for arg in call.args]
-        kwargs = {
-            keyword.arg: self._execute_ast(keyword.value)
-            for keyword in call.keywords
-        }
+        kwargs: Dict[str, Any] = {}
+        for keyword in call.keywords:
+            value = self._execute_ast(keyword.value)
+            if keyword.arg is None:
+                # A missing name denotes `**` unpacking in the call
+                kwargs.update(value)
+            else:
+                kwargs[keyword.arg] = value
         return callable_func(*args, **kwargs)
 
     def _execute_subscript(self, subscript: ast.Subscript):
