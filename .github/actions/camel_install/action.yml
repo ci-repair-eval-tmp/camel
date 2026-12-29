@@ -41,8 +41,17 @@ runs:
     - name: Install the project dependencies
       if: steps.cache-restore.outputs.cache-hit != 'true' || steps.validate-venv.outputs.cache-valid == 'false'
       run: |
-        source .venv/bin/activate
-        uv pip install -e ".[all, dev, docs]"
+        # Install the environment recorded in uv.lock instead of resolving the
+        # requirements live against the package index. Live resolution made
+        # this job fail as soon as upstream metadata changed (e.g. datacommons
+        # 1.4.3/1.4.4 being yanked breaks `datacommons>=1.4.3,<2`), even though
+        # uv.lock already pins a complete, installable set of versions.
+        # `--locked` also fails fast if uv.lock drifts from pyproject.toml
+        # instead of silently resolving a different graph.
+        # `--inexact` keeps the previous additive install semantics, so the
+        # virtual environment is never pruned of packages installed outside
+        # the locked selection.
+        uv sync --locked --inexact --extra all --extra dev --extra docs
       shell: bash
     - uses: actions/cache/save@v3
       name: Save caches based on uv.lock
