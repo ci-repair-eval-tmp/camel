@@ -220,7 +220,7 @@ class NpmBuildHook(BuildHookInterface):
         """Print manual installation instructions."""
         print("Installing without TypeScript support")
         print(
-            "To use hybrid_browser_toolkit, please install Node.js and " "run:"
+            "To use hybrid_browser_toolkit, please install Node.js and run:"
         )
         print(f"  cd {ts_dir}")
         print("  npm install && npm run build")
