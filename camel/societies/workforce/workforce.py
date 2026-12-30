@@ -333,7 +333,9 @@ class Workforce(BaseNode):
                 ],
                 external_tools=[
                     schema
-                    for schema in coordinator_agent._external_tool_schemas.values()  # noqa: E501
+                    for schema in (
+                        coordinator_agent._external_tool_schemas.values()
+                    )
                 ],
                 response_terminators=coordinator_agent.response_terminators,
                 max_iteration=coordinator_agent.max_iteration,
