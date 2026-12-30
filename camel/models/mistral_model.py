@@ -12,7 +12,7 @@
 # limitations under the License.
 # ========= Copyright 2023-2024 @ CAMEL-AI.org. All Rights Reserved. =========
 import os
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Type, Union, cast
 
 from pydantic import BaseModel
 
@@ -201,15 +201,15 @@ class MistralModel(BaseModelBackend):
             mistral_function_call = None
             if tool_calls:
                 # Ensure tool_calls is treated as a list
-                tool_calls_list = (
-                    tool_calls
-                    if isinstance(tool_calls, list)
-                    else [tool_calls]
-                )
+                if isinstance(tool_calls, list):
+                    tool_calls_list = cast(List[Dict[str, Any]], tool_calls)
+                else:
+                    tool_calls_list = [cast(Dict[str, Any], tool_calls)]
                 for tool_call in tool_calls_list:
+                    tool_function = cast(Dict[str, Any], tool_call["function"])
                     mistral_function_call = FunctionCall(
-                        name=tool_call["function"].get("name"),  # type: ignore[attr-defined]
-                        arguments=tool_call["function"].get("arguments"),  # type: ignore[attr-defined]
+                        name=tool_function.get("name"),
+                        arguments=tool_function.get("arguments"),
                     )
 
             tool_calls = None
