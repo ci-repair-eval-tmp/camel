@@ -41,6 +41,10 @@ class FishAudioModel(BaseAudioModel):
 
         super().__init__(api_key, url)
         self._api_key = api_key or os.environ.get("FISHAUDIO_API_KEY")
+        if self._api_key is None:
+            raise ValueError(
+                "FISHAUDIO_API_KEY is required to initialize FishAudioModel."
+            )
         self._url = url or os.environ.get(
             "FISHAUDIO_API_BASE_URL", "https://api.fish.audio"
         )

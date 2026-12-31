@@ -226,12 +226,12 @@ class HybridRetriever(BaseRetriever):
             rank_smoothing_factor,
         )
 
-        retrieved_info = {
+        retrieved_info: Dict[str, Any] = {
             "Original Query": query,
             "Retrieved Context": (
                 all_retrieved_info
                 if return_detailed_info
-                else [item['text'] for item in all_retrieved_info]  # type: ignore[misc]
+                else [item['text'] for item in all_retrieved_info]
             ),
         }
         return retrieved_info
