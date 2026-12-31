@@ -27,11 +27,13 @@ def main(model=None) -> None:
     conditions_and_quality = insight_agent.deduce_conditions_and_quality(
         starting_state=starting_state, target_state=target_state
     )
+    conditions_str = json.dumps(
+        conditions_and_quality, indent=4, ensure_ascii=False
+    )
     print(
         Fore.GREEN
         + "Conditions and quality from the starting state:\n"
-        + f"{json.dumps(conditions_and_quality, 
-            indent=4, ensure_ascii=False)}",
+        + conditions_str,
         Fore.RESET,
     )
 
