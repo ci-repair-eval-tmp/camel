@@ -143,24 +143,28 @@ class NpmBuildHook(BuildHookInterface):
                 node_req = requirements['node']
                 if not self._check_version_requirement(node_version, node_req):
                     print(
-                        f"Warning: Node.js version {node_version} does not meet requirement {node_req}"  # noqa:E501
+                        f"Warning: Node.js version {node_version} does not "
+                        f"meet requirement {node_req}"
                     )
                     versions_ok = False
                 else:
                     print(
-                        f"✓ Node.js version {node_version} meets requirement {node_req}"  # noqa:E501
+                        f"✓ Node.js version {node_version} meets "
+                        f"requirement {node_req}"
                     )
 
             if 'npm' in requirements:
                 npm_req = requirements['npm']
                 if not self._check_version_requirement(npm_version, npm_req):
                     print(
-                        f"Warning: npm version {npm_version} does not meet requirement {npm_req}"  # noqa:E501
+                        f"Warning: npm version {npm_version} does not meet "
+                        f"requirement {npm_req}"
                     )
                     versions_ok = False
                 else:
                     print(
-                        f"✓ npm version {npm_version} meets requirement {npm_req}"  # noqa:E501
+                        f"✓ npm version {npm_version} meets "
+                        f"requirement {npm_req}"
                     )
 
         return node_version, npm_version, versions_ok
@@ -220,7 +224,7 @@ class NpmBuildHook(BuildHookInterface):
         """Print manual installation instructions."""
         print("Installing without TypeScript support")
         print(
-            "To use hybrid_browser_toolkit, please install Node.js and " "run:"
+            "To use hybrid_browser_toolkit, please install Node.js and run:"
         )
         print(f"  cd {ts_dir}")
         print("  npm install && npm run build")
